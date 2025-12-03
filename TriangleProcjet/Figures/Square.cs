@@ -6,7 +6,7 @@ using System.Text;
 namespace Triangle3.Figures
 {
     [DisplayName("Kwadrat")]
-    public class Square : AClassNameAttribute<Square>, IFigure
+    public class Square : AClassNameAttribute<Square>, IClonableFigure
     {
         private string Uuid { get; set; }
         [DisplayName("Bok")]
@@ -31,24 +31,15 @@ namespace Triangle3.Figures
             return $"{nameof(Square)} (SideA: {Side})";
         }
 
-        public string GetName()
+        IFigure IClonableFigure.Clone()
         {
-            if (!string.IsNullOrEmpty(this.Name))
-            {
-                return this.Name;
-            }
-            return $"{this.GetType().Name}_{Side}_{GetHashCode()}";
+            return Clone();
         }
 
         private Square Clone()
         {
             //to chage clony uid? maybe no
             return new Square(Side, Name);
-        }
-
-        IFigure IPrototype<IFigure>.Clone()
-        {
-            return Clone();
         }
     }
 }

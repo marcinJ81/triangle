@@ -10,7 +10,7 @@ namespace Triangle3.Figures
 {
  
     [DisplayName("Trójkąt")]
-    public class Triangle : AClassNameAttribute<Triangle>, IFigure
+    public class Triangle : AClassNameAttribute<Triangle>, IClonableFigure
     {
         private string Uuid { get; set; }
         //A change to base
@@ -21,6 +21,7 @@ namespace Triangle3.Figures
         public double Height { get; private set; }
         //A change to name
         public string Name { get; private set; }
+
         public Triangle(double a, double h, string name)
             :base()
         {
@@ -35,16 +36,7 @@ namespace Triangle3.Figures
             return (Base * Height) / 2;
         }
 
-        public string GetName()
-        {
-            if (!string.IsNullOrEmpty(this.Name))
-            {
-                return this.Name;
-            }
-            return $"{this.GetType().Name}_{Base}_{Height}_{GetHashCode()}";
-        }
-
-        IFigure IPrototype<IFigure>.Clone()
+        IFigure IClonableFigure.Clone()
         {
             return Clone();
         }

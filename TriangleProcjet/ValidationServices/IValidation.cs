@@ -93,7 +93,7 @@ namespace Triangle3.ValidationServices
         {
             var figuresInTheSameType = figureList.Where(x => x.GetType().Name.ToLower() == figureType.ToLower())
                                                  .ToList();
-            if (figuresInTheSameType.Any(x => x.GetName().Contains(figureName)))
+            if (figuresInTheSameType.Any(x => x.Name.Contains(figureName)))
             {
                 throw new ArgumentException("Figure name must be unique.");
             }

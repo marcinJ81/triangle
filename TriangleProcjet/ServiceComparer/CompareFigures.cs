@@ -7,7 +7,7 @@ namespace Triangle3.ServiceComparer
 {
     public class CompareFigures<T> where T : class
     {
-        public List<string> Compare<T>(List<T> figureList) where T: IArea
+        public List<string> Compare<T>(List<T> figureList) where T: IFigure
         {
             List<string> result = new List<string>();
             if (figureList.Count > 1)
